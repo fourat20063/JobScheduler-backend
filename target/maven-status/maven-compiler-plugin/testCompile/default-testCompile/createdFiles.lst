@@ -1,0 +1,11 @@
+io\adad\schedulerModule\queries\getAllJobs\GetAllJobsControllerTest.class
+io\adad\schedulerModule\commands\updateJob\UpdateJobControllerTest.class
+io\adad\schedulerModule\queries\getAllJobsHistory\GetAllJobsHistoryControllerTest.class
+io\adad\schedulerModule\commands\scheduleJob\ScheduleJobControllerTest.class
+io\adad\schedulerModule\commands\rescheduleJob\RescheduleJobControllerTest.class
+io\adad\schedulerModule\database\JobPersistenceAdapterTest.class
+io\adad\schedulerModule\commands\deleteJob\DeleteJobControllerTest.class
+io\adad\schedulerModule\commands\triggerJob\TriggerJobControllerTest.class
+io\adad\schedulerModule\queries\getJob\GetJobControllerTest.class
+io\adad\schedulerModule\queries\getAllJobDisplay\GetAllJobsDisplayControllerTest.class
+io\adad\schedulerModule\queries\getAllDeletedJobs\GetAllDeletedJobsControllerTest.class
