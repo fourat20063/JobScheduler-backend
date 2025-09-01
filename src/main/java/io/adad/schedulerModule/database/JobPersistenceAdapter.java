@@ -42,7 +42,7 @@ public class JobPersistenceAdapter implements JobPersistencePort {
                             metadata.getCronExpression(),
                             metadata.getUrl(),
                             metadata.getVersion()
-                    ));
+                    )); // switchIfEmpty
         } catch (Exception e) {
             e.printStackTrace();
             return Optional.empty();

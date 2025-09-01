@@ -3,6 +3,8 @@ package io.adad.schedulerModule.domain;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 
+import java.util.Objects;
+
 @NoArgsConstructor
 public class JobDTO {
     private  String jobName;
@@ -42,6 +44,5 @@ public class JobDTO {
     public int getVersion() {
         return version;
     }
-
 
 }

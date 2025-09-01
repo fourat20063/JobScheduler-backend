@@ -3,6 +3,7 @@ package io.adad.schedulerModule.commands.rescheduleJob;
 
 import io.adad.schedulerModule.ports.JobPersistencePort;
 import io.adad.schedulerModule.ports.JobSchedulerPort;
+import io.adad.schedulerModule.ports.ScheduledJobsRepositoryPort;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 
@@ -12,17 +13,17 @@ import java.util.Optional;
 public class RescheduleJobCommandHandler {
 
     private final JobSchedulerPort jobSchedulerPort;
-    private final JobPersistencePort jobPersistencePort;
+    private final ScheduledJobsRepositoryPort scheduledJobsRepositoryPort;
 
-    public RescheduleJobCommandHandler(JobSchedulerPort jobSchedulerPort, JobPersistencePort jobPersistencePort) {
+    public RescheduleJobCommandHandler(JobSchedulerPort jobSchedulerPort, ScheduledJobsRepositoryPort scheduledJobsRepositoryPort) {
         this.jobSchedulerPort = jobSchedulerPort;
-        this.jobPersistencePort = jobPersistencePort;
+        this.scheduledJobsRepositoryPort = scheduledJobsRepositoryPort;
     }
 
 
     public void handle(RescheduleJobCommand command) {
         // Check if the job exists
-        if (jobPersistencePort.findByName(command.getJobName()).isPresent()) {
+        if (scheduledJobsRepositoryPort.findByName(command.getJobName()).isPresent()) {
             throw new IllegalArgumentException("Job with name '" + command.getJobName() + "' already exists.");
         }
         // Reschedule the job
